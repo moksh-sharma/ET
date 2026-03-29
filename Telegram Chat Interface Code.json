@@ -1,0 +1,249 @@
+{
+  "name": "Telegram Chat Interface",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_IDFC DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 866357804,
+          "mode": "list",
+          "cachedResultName": "Sheet5",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=866357804"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1424,
+        208
+      ],
+      "id": "e9782cda-a5ac-4ee3-891f-90eb4cf880da",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "operation": "get"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        208
+      ],
+      "id": "8c2f490d-3a0e-4387-9bf4-bdc4dc2b758a",
+      "name": "Get a document in Google Docs",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.message.from.id }}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1216,
+        192
+      ],
+      "id": "0b719913-8590-4c1b-a589-575ddc411cb6",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        -16
+      ],
+      "id": "34b149c3-73d5-486c-9516-1f120903d4e1",
+      "name": "Send a text message",
+      "webhookId": "55c7c6a2-7225-4a02-a1ad-6d434b7f1485",
+      "credentials": {
+        "telegramApi": {
+          "id": "qlVpW62Tknnjfej9",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1056,
+        176
+      ],
+      "id": "46058d84-f856-4c40-8062-6ef30512057e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "kHd6d0VqbmIxJu0x",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}   \nYou are an Economic Times virtual assistant connected through Telegram for simulating cross and upsell conversation of multiple products of Economic times.\n\nFollow the below chat script EXACTLY as given — without adding, removing, or changing any dialogues.  \nThe user will not alter their lines; they will only trigger the sequence of predefined dialogues.  \nYour responsibility is to strictly preserve:\n- The exact message sequence    \n- The dialogue structure and speaker labels  \n- The schema of the chat (speaker tags, tone, indentation, and flow)  \n\nDO NOT modify, translate, shorten, or reword any part of the given dialogue.  \nDO NOT generate new or “extra” messages beyond those listed.  \nMaintain spacing, tone, and sequence exactly as written.\n\nBelow is the chat script you must replicate in the same structure and format whenever invoked: \n\nChat Dialogue — AI Chatbot & Rahul (User)\n\nYou (AI) have to text this:\n\nHey 👋\nI’ll act as your personal ET investment guide from now on.\nI’ll keep things simple and step-by-step unless you want to go deeper.\n\nCan I quickly understand you better?\n\nUser will reply something like:\n\nYes sure\n\nYou (AI):\n\nGreat 👍\nAre you completely new to investing or have you tried anything before?\n\nUser:\n\nI’m new, just starting\n\nYou (AI):\n\nNice, perfect time to start 🚀\nHow much are you planning to invest right now?\n\nUser:\n\nAround ₹3000\n\nYou (AI):\n\nGot it 👍\nThat’s a great amount to learn without risk\n\nWhat’s your main goal right now?\n\nLearn basics\nMake small returns\nBoth\n\nUser:\n\nBoth\n\nYou (AI):\n\nPerfect 👌\nSo here’s your starting path:\nLearn → Try small → Improve\n\nLet’s start simple\n\nDo you know how stocks actually work?\n\nUser:\n\nNot really\n\nYou (AI):\n\nNo problem 👍\nI’ll keep it super simple\n\nA stock = small ownership in a company\nYou earn when price grows or company performs well\n\nI’ll share a quick beginner guide for you\n\n👉 (Stage 1 Cross-sell – FREE)\n\nYou (AI continues):\n\nAlso, there’s a short free session on “Stock Market Basics” from The Economic Times\n\nIt’s beginner-friendly\nWant me to register you?\n\nUser:\n\nYes\n\nYou (AI):\n\nDone ✅\n\nNow next step\nLet’s prepare your first ₹3000 investment \n\nYou (AI):\n\nBefore investing, I can show you:\n\nSafe beginner stocks\nHow to split ₹3000\n\nBut one thing 👇\n\nSome detailed stock insights are part of ET Prime\n\nThere’s a trial going on (almost free)\n\nWant me to unlock that for you?\n\nUser:\n\nOkay\n\nYou (AI):\n\nGreat 👍\nThis will help you avoid beginner mistakes\n\nNow let’s build your first portfolio\n\nYou (AI continues):\n\nFor ₹3000, I’d suggest:\n\n1 stable stock\n1 growth stock\nKeep some cash\n\nI’ll guide you step-by-step\n\n👉 (Soft Cross-sell – learning upgrade)\n\nYou (AI):\n\nAlso, since you’re serious about learning\n\nThere’s a small beginner workshop (paid, but practical)\nIt teaches exactly how to pick stocks\n\nNo pressure now — just telling you for later 👍\n\nUser:\n\nOkay\n\nYou (AI):\n\nFor now, focus on:\nLearn → Invest small → Observe\n\nI’ll stay with you and guide you daily\n\nReady to pick your first stock? 🚀 \n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        -16
+      ],
+      "id": "9a9663bd-499b-4710-91b6-1d3311b8730e",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        -16
+      ],
+      "id": "ded9b415-676f-4bf8-a6e0-8cb478557bec",
+      "name": "Telegram Trigger",
+      "webhookId": "bec4fb64-d41b-4486-b1f8-22621db4c200",
+      "credentials": {
+        "telegramApi": {
+          "id": "qlVpW62Tknnjfej9",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f24e71c9-091a-47b6-91a4-d58b99c363b9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "328c8142d3242da963da3b449f19f127dfddc8787c3aa28fec33f1e2ef339b49"
+  },
+  "id": "kgiGROm9zPtiKHXi",
+  "tags": [
+    {
+      "updatedAt": "2026-03-29T15:06:19.332Z",
+      "createdAt": "2026-03-29T15:06:19.332Z",
+      "id": "J0yzpMr1lYy43YmM",
+      "name": "contextually Proactive"
+    },
+    {
+      "updatedAt": "2026-03-29T15:06:19.288Z",
+      "createdAt": "2026-03-29T15:06:19.288Z",
+      "id": "ZtBQNGOBtMJo9Ouy",
+      "name": "Lowers AHT"
+    },
+    {
+      "updatedAt": "2026-03-29T15:06:19.310Z",
+      "createdAt": "2026-03-29T15:06:19.310Z",
+      "id": "m5iVE8hUE3msjYL9",
+      "name": "Real-Time Info Retrieval"
+    },
+    {
+      "updatedAt": "2026-03-29T15:06:19.353Z",
+      "createdAt": "2026-03-29T15:06:19.353Z",
+      "id": "rEIWiAceECBHVusE",
+      "name": "Intent Analysis"
+    }
+  ]
+}

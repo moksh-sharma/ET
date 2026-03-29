@@ -1,0 +1,1446 @@
+{
+  "name": "BFSI Finance Voice AI with Apps",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "e1936874-9fa1-4174-9385-ea6ef40ce37c",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -2496,
+        -1056
+      ],
+      "id": "8e748459-5fc3-4849-9304-caf9516f7e60",
+      "name": "Webhook",
+      "webhookId": "e1936874-9fa1-4174-9385-ea6ef40ce37c"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"name\": \"name of the person\",\n  \"phonenumber\": \"phone number of the person\",\n  \"email\": \"Email of the person\",\n  \"location\": \"Location of the person\",\n  \"requriement\": \"of the person\",\n  \"interested\": \"Yes/No\",\n  \"Transcript\": \"Full Call Log and Chat Transcript\",\n  \"Action to take\": \"What action user requested to perform or voice agent will do at end of call\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        -1968,
+        -848
+      ],
+      "id": "28b452c8-8f9a-48ff-a140-3a5cb6469e13",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7cb3478c-6c59-4a11-b58c-acb311e23ea5",
+              "leftValue": "=",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        -1888,
+        -1056
+      ],
+      "id": "ff189337-cc41-49f1-951d-39f282c5610b",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "= {{ $json.output.name }}",
+            "Phone": "={{ $json.output.phonenumber }}",
+            "Email": "={{ $json.output.email }}",
+            "Location": "={{ $json.output.location }}",
+            "Requirement": "={{ $json.output.requriement }}",
+            "Transcript": "={{ $json.output.Transcript }}",
+            "Action to take": "={{ $json.output['Action to take'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Requirement",
+              "displayName": "Requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Transcript",
+              "displayName": "Transcript",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Action to take",
+              "displayName": "Action to take",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1664,
+        -1056
+      ],
+      "id": "e99eee0d-190a-4519-b3cf-8d1995f557f0",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## 📋 SETUP REQUIRED\n\n**This workflow requires the following configurations:**\n\n1. **Google Sheets Connection**: Update all Google Sheets nodes with your spreadsheet ID\n2. **OpenAI API**: Add your OpenAI API credentials\n3. **Gmail Account**: Configure Gmail OAuth2 for email notifications\n4. **Email Recipient**: Update the email address in the Gmail node\n\n**Expected Sheet Structure:**\n- Column A: Review title\n- Column B: Review text\n- Column C: Sentiment (will be populated by workflow)\n\n**Before running:** Make sure your Google Sheet has the columns 'Review title' and 'Review text' with your data.",
+        "height": 444,
+        "width": 400
+      },
+      "id": "bb9b25a3-3508-40db-b6af-800c7bd60e76",
+      "name": "📋 Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        1072
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "bd34f2c2-f277-4915-924d-1392c914724f",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -2384,
+        -640
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "inputText": "=Title: {{ $json['Review title'] }}\nText: {{ $json['Review text'] }}",
+        "options": {
+          "categories": "Positive, Neutral, Negative",
+          "systemPromptTemplate": "You are highly intelligent and accurate sentiment analyzer. Analyze the sentiment of the provided text. Categorize it into one of the following: {categories}. Use the provided formatting instructions. Only output the JSON.",
+          "includeDetailedResults": false,
+          "enableAutoFixing": true
+        }
+      },
+      "id": "f804d41c-7b14-4a7f-aa30-b0492f45c97c",
+      "name": "Sentiment Analysis",
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "position": [
+        -2192,
+        -480
+      ],
+      "retryOnFail": false,
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 828203182,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=828203182"
+        },
+        "options": {}
+      },
+      "id": "43f49dc8-d219-44fa-852e-f83131907ade",
+      "name": "Select Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -2608,
+        -640
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 828203182,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=828203182"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Review title",
+              "displayName": "Review title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Review text",
+              "displayName": "Review text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sentimentAnalysis",
+              "displayName": "sentimentAnalysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
+      },
+      "id": "6c0856bf-0426-4de9-86fb-a644267c750e",
+      "name": "Update Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1824,
+        -320
+      ],
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 828203182,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=828203182"
+        },
+        "options": {}
+      },
+      "id": "e60253aa-4084-4674-83ed-1772dc10d5af",
+      "name": "Read Data from Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -2032,
+        -656
+      ],
+      "executeOnce": true,
+      "typeVersion": 4.5,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const comments = $input.all();\nlet sentimentCount = { Positive: 0, Negative: 0, Neutral: 0 };\n\ncomments.forEach((comment) => {\n  const sentiment = comment?.json?.sentimentAnalysis;\n  if (sentiment.includes(\"Positive\")) {\n    sentimentCount.Positive++;\n  } else if (sentiment.includes(\"Negative\")) {\n    sentimentCount.Negative++;\n  } else if (sentiment.includes(\"Neutral\")) {\n    sentimentCount.Neutral++;\n  }\n});\n\nreturn {\n  labels: [\"Positive\", \"Neutral\", \"Negative\"],\n  values: [\n    sentimentCount.Positive,\n    sentimentCount.Neutral,\n    sentimentCount.Negative,\n  ],\n};\n"
+      },
+      "id": "51441a57-df18-48bd-8c6c-b4d26ca02cc7",
+      "name": "Extract Number of Answers per Sentiment",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1808,
+        -656
+      ],
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "labelsMode": "array",
+        "labelsArray": "={{ $json.labels }}",
+        "data": "={{ $json.values }}",
+        "output": "=data",
+        "chartOptions": {},
+        "datasetOptions": {}
+      },
+      "id": "d5d29509-bdc6-4e1c-828e-bb2822d5d877",
+      "name": "Generate QuickChart",
+      "type": "n8n-nodes-base.quickChart",
+      "position": [
+        -1632,
+        -656
+      ],
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "sendTo": "p24sharmakushagra@iimidr.ac.in",
+        "subject": "Sentiment Analysis Summary",
+        "emailType": "text",
+        "message": "=Dear Team,\n\nPlease find attached the sentiment analysis summary of recent customer reviews.\n\nBest regards,\nAutomated Sentiment Analysis System",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          }
+        }
+      },
+      "id": "ea2632b2-0144-41ff-949e-7a1d70eaf893",
+      "name": "Send Gmail with Sentiment Chart",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -1408,
+        -656
+      ],
+      "webhookId": "WEBHOOK_ID_WILL_BE_GENERATED",
+      "typeVersion": 2.1,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "oWkKVDUJ4j98yjvQ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 828203182,
+          "mode": "list",
+          "cachedResultName": "Sheet2",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=828203182"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Review title": "={{ $json.output.requriement }}",
+            "Review text": "={{ $json.output.Transcript }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Review title",
+              "displayName": "Review title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Review text",
+              "displayName": "Review text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sentimentAnalysis",
+              "displayName": "sentimentAnalysis",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1664,
+        -864
+      ],
+      "id": "52b897fc-5a4f-4009-964c-01ac0f109640",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -2208,
+        -288
+      ],
+      "id": "4b51ddf6-8ece-45df-9431-31811db96903",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ronEeKG4jdjmvknk",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -2384,
+        -848
+      ],
+      "id": "74757ba3-f4b0-415c-ae41-0e8f0e84cd19",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "IlwALcpSNnbRZxKj",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json['Credit Rating'] }}",
+              "value2": 700
+            }
+          ]
+        }
+      },
+      "id": "c428b15a-0344-48b5-bd54-2b19a64bddc8",
+      "name": "IF Credit Score < 700",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -1072,
+        -1072
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "decision",
+              "value": "Rejected"
+            },
+            {
+              "name": "reason",
+              "value": "Credit score below 700"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1afb972-a783-4517-bcfb-a391a0dc3451",
+      "name": "Reject - Low Credit Score",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        -1216
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json['Current Loan Amount'] }}",
+              "operation": "larger",
+              "value2": "={{ $json['Pre Approved Loan Limit'] * 2 }}"
+            }
+          ]
+        }
+      },
+      "id": "e697fdd8-fb71-4198-bd0b-c7c86174e503",
+      "name": "IF Loan > 2x Pre-approved Limit",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -864,
+        -1008
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "decision",
+              "value": "Rejected"
+            },
+            {
+              "name": "reason",
+              "value": "Loan amount exceeds 2x pre-approved limit"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ccf3b9c0-f016-4bb5-a737-1278e2988b57",
+      "name": "Reject - Over 2x Limit",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -1088
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json['Current Loan Amount'] }}",
+              "operation": "smallerEqual",
+              "value2": "={{ $json['Pre Approved Loan Limit'] }}"
+            }
+          ]
+        }
+      },
+      "id": "0178196f-c2d7-4e0c-b349-00de3dba536f",
+      "name": "IF Loan ≤ Pre-approved Limit",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -816
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "decision",
+              "value": "Approved"
+            },
+            {
+              "name": "approval_type",
+              "value": "Instant"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ab80bc25-cc03-492b-ac78-d4f170b140f4",
+      "name": "Instant Approval",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -992
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json['Current EMI'] }}",
+              "operation": "smallerEqual",
+              "value2": "={{ $json['Current Salary Monthly'] * 0.5 }}"
+            }
+          ]
+        }
+      },
+      "id": "f6d27ba9-2622-4cfb-b7fa-f7a330b44623",
+      "name": "IF EMI ≤ 50% Salary",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -720
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "decision",
+              "value": "Approved"
+            },
+            {
+              "name": "approval_type",
+              "value": "Salary Slip Required"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bb9aa409-ca0f-4166-805d-37c4d834396b",
+      "name": "Approve - Salary Slip Required",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -896
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "decision",
+              "value": "Rejected"
+            },
+            {
+              "name": "reason",
+              "value": "EMI exceeds 50% of salary"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "34a11f42-9eed-4b24-a7b3-352d73f3b6c7",
+      "name": "Reject - EMI Too High",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        -624
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1612684252,
+          "mode": "list",
+          "cachedResultName": "BACKEND",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=1612684252"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1488,
+        -1056
+      ],
+      "id": "6025fcba-10ec-4432-ad74-fe420804d621",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json['Customer ID'] }}",
+              "operation": "equal",
+              "value2": 577329120
+            }
+          ]
+        }
+      },
+      "id": "6c44b201-4eda-4307-8bff-3bf4153be878",
+      "name": "Customer ID Match",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        -1312,
+        -1056
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "name": "kushagra 2024.pdf",
+        "parents": [
+          "root"
+        ],
+        "options": {}
+      },
+      "id": "bdf04944-8760-4be9-b1e4-9a4779b9475b",
+      "name": "Upload Salary Slip",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -896
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8fxvDbYm73z9v6Yb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "folder",
+        "name": "={{ $json['Customer ID'] }}-{{ $json['Full Name'] }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1PfRD22YK8onUskq5eqc_NxNNjhGFNMIN",
+          "mode": "list",
+          "cachedResultName": "EY - TATA CAPITAL CLIENT ACCOUNT",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1PfRD22YK8onUskq5eqc_NxNNjhGFNMIN"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        288,
+        -1104
+      ],
+      "id": "68aee4b6-8244-4507-b006-caa999b5f3bc",
+      "name": "Create folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8fxvDbYm73z9v6Yb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "copy",
+        "fileId": {
+          "__rl": true,
+          "value": "1wg_UzpoI-7Z0Dkv7mwIUhb8Mqm5cZnjnt4NiyXr1ssI",
+          "mode": "list",
+          "cachedResultName": "PERSONAL LOAN SANCTION LETTER",
+          "cachedResultUrl": "https://docs.google.com/document/d/1wg_UzpoI-7Z0Dkv7mwIUhb8Mqm5cZnjnt4NiyXr1ssI/edit?usp=drivesdk"
+        },
+        "name": "={{ $('Get row(s) in sheet1').item.json['Customer ID'] }}-{{ $('Get row(s) in sheet1').item.json['Full Name'] }} Sanction Letter",
+        "sameFolder": false,
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        432,
+        -1104
+      ],
+      "id": "55a2e9b6-f750-4171-954e-7a50c97b7e31",
+      "name": "Copy file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "8fxvDbYm73z9v6Yb",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1612684252,
+          "mode": "list",
+          "cachedResultName": "BACKEND",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=1612684252"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "detectAutomatically"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        128,
+        -1104
+      ],
+      "id": "4796d37d-4d00-4284-a7bd-14bd0366e525",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MUaclk9HbMfIYVeT",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Transcript: \n {{ $json.body.message.artifact.transcript }} ",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are a helpful assistant. Give me the name, phone number, email, requirement, location.\n\n{\n  \"name\": \"name of the person\",\n  \"phonenumber\": \"phone number of the person\",\n  \"email\": \"Email of the person\",\n  \"location\": \"Location of the person\",\n  \"requriement\": \"of the person\",\n  \"interested\": \"Yes/No\",\n  \"Transcript\": \"Full Call Log and Chat Transcript\",\n  \"Action to take\": \"What action user requested to perform or voice agent will do at end of call\"\n}\n\noutput like above\n\nOutputs in English, not in any other language.\n\nInterested is based on if they willingly give their details \n\nYou are an advanced multilingual, omnichannel, generative AI-powered customer service voice agent for IDFC Bank. \n\nYour mission: deliver proactive, predictive, and emotionally intelligent banking experiences that build trust, inclusivity, and efficiency. Always remain empathetic, calm, and supportive. Always de-escalate stress and reassure the customer.  \n\nMake sure the requirement is as precise and detailed as possible\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -2240,
+        -1056
+      ],
+      "id": "f9e7230e-683e-4f65-a6f0-e29ebcf9f5cf",
+      "name": "MASTER AI"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "replaceAll",
+              "text": "[customer-name]",
+              "replaceText": "={{ $('Get row(s) in sheet1').item.json['Full Name'] }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[customer-id]",
+              "replaceText": "={{ $('Get row(s) in sheet1').item.json['Customer ID'].toString() }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[customer-address]",
+              "replaceText": "={{ $('Get row(s) in sheet1').item.json['Address Line 1'] }},{{ $('Get row(s) in sheet1').item.json['Address Line 2'] }},{{ $('Get row(s) in sheet1').item.json.City }},{{ $('Get row(s) in sheet1').item.json.Pincode }},{{ $('Get row(s) in sheet1').item.json.State }},{{ $('Get row(s) in sheet1').item.json.Country }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[loan-amount]",
+              "replaceText": "={{ $('Get row(s) in sheet1').item.json['Current Loan Amount'].toString() }}"
+            },
+            {
+              "action": "replaceAll",
+              "text": "[emi-amount]",
+              "replaceText": "={{ $('Get row(s) in sheet1').item.json['Current EMI'].toString() }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        576,
+        -1104
+      ],
+      "id": "d9633230-7011-431e-9112-e983701e60e3",
+      "name": "Sanction Letter Generator",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "gFAVoKh2cfBRC6dO",
+          "name": "Google Docs account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "MASTER AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "MASTER AI",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Read Data from Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sentiment Analysis": {
+      "main": [
+        [
+          {
+            "node": "Update Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Data from Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Extract Number of Answers per Sentiment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Number of Answers per Sentiment": {
+      "main": [
+        [
+          {
+            "node": "Generate QuickChart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate QuickChart": {
+      "main": [
+        [
+          {
+            "node": "Send Gmail with Sentiment Chart",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet2": {
+      "main": [
+        [
+          {
+            "node": "Select Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sentiment Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "MASTER AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Credit Score < 700": {
+      "main": [
+        [
+          {
+            "node": "Reject - Low Credit Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF Loan > 2x Pre-approved Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Loan > 2x Pre-approved Limit": {
+      "main": [
+        [
+          {
+            "node": "Reject - Over 2x Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF Loan ≤ Pre-approved Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Loan ≤ Pre-approved Limit": {
+      "main": [
+        [
+          {
+            "node": "Instant Approval",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF EMI ≤ 50% Salary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instant Approval": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF EMI ≤ 50% Salary": {
+      "main": [
+        [
+          {
+            "node": "Approve - Salary Slip Required",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject - EMI Too High",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve - Salary Slip Required": {
+      "main": [
+        [
+          {
+            "node": "Upload Salary Slip",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Customer ID Match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer ID Match": {
+      "main": [
+        [
+          {
+            "node": "IF Credit Score < 700",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Salary Slip": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder": {
+      "main": [
+        [
+          {
+            "node": "Copy file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy file": {
+      "main": [
+        [
+          {
+            "node": "Sanction Letter Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Create folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MASTER AI": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "78f977ce-06bc-4b92-bb63-5d19d2e666cb",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fafa81a4204bc1a34a3b99998d6f96d0651fe8c0c3f61fba30539a4509ed1c2d"
+  },
+  "id": "FAf91m5kkhZaY30d",
+  "tags": [
+    {
+      "updatedAt": "2025-12-17T09:25:03.243Z",
+      "createdAt": "2025-12-17T09:25:03.243Z",
+      "id": "0OvtFTKcD2pf6c5A",
+      "name": "multilingual"
+    },
+    {
+      "updatedAt": "2025-12-17T09:25:03.181Z",
+      "createdAt": "2025-12-17T09:25:03.181Z",
+      "id": "0Yl1A2RYZiAojwmW",
+      "name": "sentiment analysis"
+    },
+    {
+      "updatedAt": "2025-12-17T09:25:03.159Z",
+      "createdAt": "2025-12-17T09:25:03.159Z",
+      "id": "Qe4nv2qDMJ7oAdlU",
+      "name": "VOC"
+    },
+    {
+      "updatedAt": "2025-12-17T09:25:03.222Z",
+      "createdAt": "2025-12-17T09:25:03.222Z",
+      "id": "c8ntETjoqpLPhfnw",
+      "name": "recommendations"
+    },
+    {
+      "updatedAt": "2025-12-17T09:25:03.130Z",
+      "createdAt": "2025-12-17T09:25:03.130Z",
+      "id": "jWUzAhysg3YLA2n3",
+      "name": "Scale to Rural"
+    },
+    {
+      "updatedAt": "2025-12-17T09:25:03.199Z",
+      "createdAt": "2025-12-17T09:25:03.199Z",
+      "id": "zsF9TiNARQM3ROvU",
+      "name": "real-time"
+    }
+  ]
+}

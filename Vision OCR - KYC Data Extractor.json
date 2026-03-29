@@ -1,0 +1,550 @@
+{
+  "name": "Vision OCR - KYC Data Extractor",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "KYC Processing",
+        "formDescription": "Please Upload Your Document",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Document",
+              "fieldType": "file"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "73c496b3-56f3-417e-bdfb-8caae0657e22",
+      "name": "On form submission",
+      "webhookId": "1893d2bc-766e-4241-907d-f92e3149c919"
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "System / Instruction Prompt:\n\nYou are a data extraction assistant. Your task is to read documents related to user identification and banking KYC (Know Your Customer) processes. Analyze the document and accurately extract all relevant personal, contact, and financial details required for identity verification and account setup.\nReturn the extracted data in clean, structured JSON format.\n\nUser Prompt:\n\nExtract the following fields from the document text:\n\nFull Name\n\nFather’s Name\n\nDate of Birth\n\nAge\n\nGender\n\nMarital Status\n\nAadhar Number\n\nPAN Card Number\n\nVoter ID Number\n\nPassport Number\n\nDriving License Number\n\nEmail\n\nPhone Number\n\nAlternate Phone Number\n\nAddress Line 1\n\nAddress Line 2\n\nCity\n\nState\n\nPincode\n\nCountry\n\nOccupation / Profession\n\nEmployer Name\n\nAnnual Income\n\nCurrent Bank Amount\n\nAccount Number\n\nIFSC Code\n\nBranch Name\n\nAccount Type (e.g., Savings / Current)\n\nNominee Name\n\nNominee Relationship\n\nKYC Verification Status\n\nCustomer ID\n\nApplication Date\n\nAccount Opening Date\n\nReturn the result in JSON format like this example:\n\n{\n  \"Full Name\": \"\",\n  \"Father’s Name\": \"\",\n  \"Date of Birth\": \"\",\n  \"Age\": \"\",\n  \"Gender\": \"\",\n  \"Marital Status\": \"\",\n  \"Aadhar Number\": \"\",\n  \"PAN Card Number\": \"\",\n  \"Voter ID Number\": \"\",\n  \"Passport Number\": \"\",\n  \"Driving License Number\": \"\",\n  \"Email\": \"\",\n  \"Phone Number\": \"\",\n  \"Alternate Phone Number\": \"\",\n  \"Address Line 1\": \"\",\n  \"Address Line 2\": \"\",\n  \"City\": \"\",\n  \"State\": \"\",\n  \"Pincode\": \"\",\n  \"Country\": \"\",\n  \"Occupation / Profession\": \"\",\n  \"Employer Name\": \"\",\n  \"Annual Income\": \"\",\n  \"Current Bank Amount\": \"\",\n  \"Account Number\": \"\",\n  \"IFSC Code\": \"\",\n  \"Branch Name\": \"\",\n  \"Account Type\": \"\",\n  \"Nominee Name\": \"\",\n  \"Nominee Relationship\": \"\",\n  \"KYC Verification Status\": \"\",\n  \"Customer ID\": \"\",\n  \"Application Date\": \"\",\n  \"Account Opening Date\": \"\"\n}\n\n\nOnly include the extracted fields. If a value is missing, return it as null.",
+        "inputType": "binary",
+        "binaryPropertyName": "Document",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "4f48f988-f3dc-4f1a-b281-413f8dc418fa",
+      "name": "Analyze document",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "44i21pM3PwZjhKpC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E",
+          "mode": "list",
+          "cachedResultName": "K_EY DATA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 866357804,
+          "mode": "list",
+          "cachedResultName": "OCR",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1IAcifa3afOhEKpjPfR1LOx2--RttOADAuDLeJgpFg3E/edit#gid=866357804"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Full Name": "={{ $json.message.content['Full Name'] }}",
+            "Father’s Name": "={{ $json.message.content['Father’s Name'] }}",
+            "Date of Birth": "={{ $json.message.content['Date of Birth'] }}",
+            "Age": "={{ $json.message.content.Age }}",
+            "Gender": "={{ $json.message.content.Gender }}",
+            "Marital Status": "={{ $json.message.content['Marital Status'] }}",
+            "Aadhar Number": "={{ $json.message.content['Aadhar Number'] }}",
+            "PAN Card Number": "={{ $json.message.content['PAN Card Number'] }}",
+            "Voter ID Number": "={{ $json.message.content['Voter ID Number'] }}",
+            "Passport Number": "={{ $json.message.content['Passport Number'] }}",
+            "Driving License Number": "={{ $json.message.content['Driving License Number'] }}",
+            "Email": "={{ $json.message.content.Email }}",
+            "Phone Number": "={{ $json.message.content['Phone Number'] }}",
+            "Alternate Phone Number": "={{ $json.message.content['Alternate Phone Number'] }}",
+            "Address Line 1": "={{ $json.message.content['Address Line 1'] }}",
+            "Address Line 2": "={{ $json.message.content['Address Line 2'] }}",
+            "City": "={{ $json.message.content.City }}",
+            "State": "={{ $json.message.content.State }}",
+            "Pincode": "={{ $json.message.content.Pincode }}",
+            "Country": "={{ $json.message.content.Country }}",
+            "Occupation / Profession": "={{ $json.message.content['Occupation / Profession'] }}",
+            "Employer Name": "={{ $json.message.content['Employer Name'] }}",
+            "Annual Income": "={{ $json.message.content['Annual Income'] }}",
+            "Current Bank Amount": "={{ $json.message.content['Current Bank Amount'] }}",
+            "Account Number": "={{ $json.message.content['Account Number'] }}",
+            "IFSC Code": "={{ $json.message.content['IFSC Code'] }}",
+            "Branch Name": "={{ $json.message.content['Branch Name'] }}",
+            "Account Type (e.g., Savings / Current)": "={{ $json.message.content['Account Type'] }}",
+            "Nominee Name": "={{ $json.message.content['Nominee Name'] }}",
+            "Nominee Relationship": "={{ $json.message.content['Nominee Relationship'] }}",
+            "KYC Verification Status": "={{ $json.message.content['KYC Verification Status'] }}",
+            "Customer ID": "={{ $json.message.content['Customer ID'] }}",
+            "Application Date": "={{ $json.message.content['Application Date'] }}",
+            "Account Opening Date": "={{ $json.message.content['Account Opening Date'] }}"
+          },
+          "matchingColumns": [
+            "Customer ID"
+          ],
+          "schema": [
+            {
+              "id": "Customer ID",
+              "displayName": "Customer ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Full Name",
+              "displayName": "Full Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Father’s Name",
+              "displayName": "Father’s Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Date of Birth",
+              "displayName": "Date of Birth",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Age",
+              "displayName": "Age",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Gender",
+              "displayName": "Gender",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Marital Status",
+              "displayName": "Marital Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Aadhar Number",
+              "displayName": "Aadhar Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "PAN Card Number",
+              "displayName": "PAN Card Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Voter ID Number",
+              "displayName": "Voter ID Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Passport Number",
+              "displayName": "Passport Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Driving License Number",
+              "displayName": "Driving License Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Alternate Phone Number",
+              "displayName": "Alternate Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address Line 1",
+              "displayName": "Address Line 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Address Line 2",
+              "displayName": "Address Line 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "State",
+              "displayName": "State",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Pincode",
+              "displayName": "Pincode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Country",
+              "displayName": "Country",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Occupation / Profession",
+              "displayName": "Occupation / Profession",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Employer Name",
+              "displayName": "Employer Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Annual Income",
+              "displayName": "Annual Income",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Current Bank Amount",
+              "displayName": "Current Bank Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Account Number",
+              "displayName": "Account Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "IFSC Code",
+              "displayName": "IFSC Code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Branch Name",
+              "displayName": "Branch Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Account Type (e.g., Savings / Current)",
+              "displayName": "Account Type (e.g., Savings / Current)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nominee Name",
+              "displayName": "Nominee Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Nominee Relationship",
+              "displayName": "Nominee Relationship",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "KYC Verification Status",
+              "displayName": "KYC Verification Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Application Date",
+              "displayName": "Application Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Account Opening Date",
+              "displayName": "Account Opening Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        0
+      ],
+      "id": "15d730c7-77a8-40c3-84d6-f841d1392596",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uo5xW3w1J4135vzs",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "= {{ $json.content.parts[0].text }} \n\n\nSystem / Instruction Prompt:\nYou are a data extraction model. Return only the JSON object containing the extracted data.\nThe response must be valid JSON, not a string, and not wrapped in any metadata, arrays, or message objects.\nDo not include markdown code blocks, explanations, or escape characters (\\n, \\\", etc.).\n\nOutput should look exactly like this example:\n\n{\n  \"Full Name\": \"\",\n  \"Father’s Name\": \"\",\n  \"Date of Birth\": \"\",\n  \"Age\": \"\",\n  \"Gender\": \"\",\n  \"Marital Status\": \"\",\n  \"Aadhar Number\": \"\",\n  \"PAN Card Number\": \"\",\n  \"Voter ID Number\": \"\",\n  \"Passport Number\": \"\",\n  \"Driving License Number\": \"\",\n  \"Email\": \"\",\n  \"Phone Number\": \"\",\n  \"Alternate Phone Number\": \"\",\n  \"Address Line 1\": \"\",\n  \"Address Line 2\": \"\",\n  \"City\": \"\",\n  \"State\": \"\",\n  \"Pincode\": \"\",\n  \"Country\": \"\",\n  \"Occupation / Profession\": \"\",\n  \"Employer Name\": \"\",\n  \"Annual Income\": \"\",\n  \"Current Bank Amount\": \"\",\n  \"Account Number\": \"\",\n  \"IFSC Code\": \"\",\n  \"Branch Name\": \"\",\n  \"Account Type\": \"\",\n  \"Nominee Name\": \"\",\n  \"Nominee Relationship\": \"\",\n  \"KYC Verification Status\": \"\",\n  \"Customer ID\": \"\",\n  \"Application Date\": \"\",\n  \"Account Opening Date\": \"\"\n}\n\n\nReturn only the JSON — no additional layers, arrays, or text."
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        432,
+        0
+      ],
+      "id": "f07efd29-8ffd-4375-a15c-120732e292f8",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "iPojOnXkWW9L14aD",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Analyze document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze document": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "45e250a2-9a8a-4e29-b1fd-a4a2956d1e33",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2adca4b48d707fc76538010b2b0c5b3f666e38658f66b192110ded901fdf7b56"
+  },
+  "id": "im7np0aJbPvGfajA",
+  "tags": [
+    {
+      "name": "CRM Database - Update",
+      "id": "iIh2dnpy552EZS6e",
+      "updatedAt": "2025-12-16T13:52:33.594Z",
+      "createdAt": "2025-12-16T13:52:33.594Z"
+    },
+    {
+      "name": "Fraud Mitigation",
+      "id": "V1rM0zCiKEzSeddx",
+      "updatedAt": "2025-12-16T13:52:33.570Z",
+      "createdAt": "2025-12-16T13:52:33.570Z"
+    },
+    {
+      "name": "Multi Channel Access",
+      "id": "T6WIrGAEe6nUJwtb",
+      "updatedAt": "2025-12-16T13:52:33.531Z",
+      "createdAt": "2025-12-16T13:52:33.531Z"
+    },
+    {
+      "name": "hyperpersonalisation",
+      "id": "fHGwEOvF6c6RFANX",
+      "updatedAt": "2025-12-16T13:52:33.621Z",
+      "createdAt": "2025-12-16T13:52:33.621Z"
+    }
+  ]
+}
